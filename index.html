@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b12">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="RIO CONTROL">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>RIO CONTROL</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span>RIO</span> CONTROL</div>
+      <button class="icon-btn" data-page="settings" aria-label="Настройки">⚙</button>
+    </header>
+    <div class="connection"><i></i><span id="connectionText">ДЕМО-РЕЖИМ · НЕ ПОДКЛЮЧЕНО К STARLINE</span></div>
+
+    <main>
+      <section class="page active" id="home">
+        <div class="car-stage">
+          <div class="glow"></div>
+          <div class="car-art" role="img" aria-label="Силуэт автомобиля Kia Rio">
+            <div class="car-roof"></div><div class="car-body"></div>
+            <div class="window front"></div><div class="window rear"></div>
+            <div class="wheel w1"></div><div class="wheel w2"></div>
+            <div class="light"></div>
+          </div>
+          <div class="car-caption"><strong>KIA RIO</strong><span>2020 · 1.6 AT</span></div>
+        </div>
+
+        <button class="status-card" id="securityStatus">
+          <span class="shield">♙</span><span><small>СИСТЕМА ОХРАНЫ</small><b id="securityLabel">Статус неизвестен</b></span><span class="chevron">›</span>
+        </button>
+
+        <div class="control-row">
+          <button class="side-control" id="disarmBtn"><span class="control-symbol">♧</span><b>Снять<br>с охраны</b></button>
+          <button class="start-control" id="startBtn"><span class="engine-symbol">⏻</span><b>ЗАПУСК<br>ДВИГАТЕЛЯ</b></button>
+          <button class="side-control" id="armBtn"><span class="control-symbol">♙</span><b>Поставить<br>на охрану</b></button>
+        </div>
+
+        <div class="section-heading">СОСТОЯНИЕ АВТОМОБИЛЯ <span>ДЕМО</span></div>
+        <div class="stats-grid">
+          <article class="stat"><span class="stat-icon">♨</span><div><small>Салон</small><strong>— — °</strong></div></article>
+          <article class="stat"><span class="stat-icon">⌁</span><div><small>Двигатель</small><strong>— — °</strong></div></article>
+          <article class="stat"><span class="stat-icon">▣</span><div><small>Аккумулятор</small><strong>— — В</strong></div></article>
+          <article class="stat"><span class="stat-icon">⛽</span><div><small>Топливо</small><strong>— — %</strong></div></article>
+        </div>
+
+        <button class="location-card" data-page="map">
+          <span class="pin">⌖</span><span><small>МЕСТОПОЛОЖЕНИЕ</small><b>Ожидание данных GPS</b></span><span class="chevron">›</span>
+          <div class="map-lines"></div>
+        </button>
+        <p class="disclaimer">Демонстрационный интерфейс. Команды не отправляются автомобилю.</p>
+      </section>
+
+      <section class="page" id="map">
+        <div class="page-title">Местоположение</div>
+        <div class="map-placeholder"><div class="map-road r1"></div><div class="map-road r2"></div><div class="map-road r3"></div><div class="map-dot">●</div><div class="map-message">GPS появится после подключения StarLine API</div></div>
+        <div class="info-card"><small>ПОСЛЕДНИЕ КООРДИНАТЫ</small><b>Нет данных</b><span>Модуль GPS отмечен как установленный, но координаты ещё не получены.</span></div>
+      </section>
+
+      <section class="page" id="history">
+        <div class="page-title">История событий</div>
+        <div class="empty-state"><div>◷</div><b>Пока нет событий</b><span>После подключения API здесь появятся поездки, команды и события охраны.</span></div>
+      </section>
+
+      <section class="page" id="settings">
+        <div class="page-title">Настройки</div>
+        <div class="settings-list">
+          <div class="setting"><span>Автомобиль</span><b>Kia Rio · 2020</b></div>
+          <div class="setting"><span>Охранный комплекс</span><b>StarLine S96 v2</b></div>
+          <div class="setting"><span>GPS</span><b class="good">Установлен</b></div>
+          <div class="setting"><span>Подключение API</span><b class="warn">Не настроено</b></div>
+        </div>
+        <div class="info-card"><small>ПОДКЛЮЧЕНИЕ STARLINE</small><b>Нужен доступ разработчика</b><span>Сначала получи одобрение заявки и AppId/Secret на my.starline.ru. Не отправляй секреты в чат и не вставляй их в этот интерфейс.</span><a href="https://developer.starline.ru/" target="_blank" rel="noopener">Открыть документацию ↗</a></div>
+        <div class="info-card"><small>О ПРОЕКТЕ</small><b>RIO CONTROL · v0.1</b><span>Первая PWA-версия интерфейса. Сейчас все показатели демонстрационные.</span></div>
+      </section>
+    </main>
+
+    <nav class="tabbar">
+      <button class="tab active" data-page="home"><span>⌂</span>Главная</button>
+      <button class="tab" data-page="map"><span>⌖</span>Карта</button>
+      <button class="tab" data-page="history"><span>◷</span>История</button>
+      <button class="tab" data-page="settings"><span>⚙</span>Настройки</button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <div class="modal-mark">!</div><h2 id="modalTitle">Демо-режим</h2>
+      <p id="modalText">Эта команда пока не подключена к StarLine.</p>
+      <button id="modalClose">Понятно</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
