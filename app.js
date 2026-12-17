@@ -20,3 +20,21 @@ document.getElementById('disarmBtn').addEventListener('click',()=>explain('Сн�
 document.getElementById('securityStatus').addEventListener('click',()=>explain('Статус охраны неизвестен','После подключения API приложение сможет запросить фактическое состояние сигнализации.'));
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 github.com/Nariman933/Rio-control/edit/main/app.js
+const API='https://rio-control-api.endt903.workers.dev';
+async function checkServer(){
+  const b=document.createElement('div');
+  b.style.cssText='position:fixed;top:8px;right:8px;z-index:9999;padding:4px 10px;border-radius:12px;font:12px sans-serif;background:#444;color:#fff';
+  b.textContent='Сервер: проверка…';
+  document.body.appendChild(b);
+  try{
+    const r=await fetch(API+'/api/status');
+    const d=await r.json();
+    const ok=d.server==='online';
+    b.textContent=ok?'Сервер: онлайн':'Сервер: ошибка';
+    b.style.background=ok?'#1a7f37':'#b42318';
+  }catch(e){
+    b.textContent='Сервер: нет связи';
+    b.style.background='#b42318';
+  }
+}
+checkServer();
