@@ -19,3 +19,4 @@ document.getElementById('armBtn').addEventListener('click',()=>explain('Пост
 document.getElementById('disarmBtn').addEventListener('click',()=>explain('Снятие с охраны','Команда не отправлена. Подключение к StarLine ещё не настроено.'));
 document.getElementById('securityStatus').addEventListener('click',()=>explain('Статус охраны неизвестен','После подключения API приложение сможет запросить фактическое состояние сигнализации.'));
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+github.com/Nariman933/Rio-control/edit/main/app.js
